@@ -1,0 +1,5 @@
+# 按需安装：切换数据库时只装对应驱动即可
+# PostgreSQL
+asyncpg>=0.29,<1.0
+# MySQL / MariaDB
+aiomysql>=0.2,<1.0

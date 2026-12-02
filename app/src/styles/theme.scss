@@ -1,0 +1,62 @@
+/* ===== 设计令牌：中性灰白 + 可信绿点缀，自动适配深浅色 ===== */
+page {
+  --bg: #f2f3f5;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --surface-3: #eceef1;
+  --ink: #101418;
+  --ink-2: #5b6472;
+  --ink-3: #9099a6;
+  --ink-invert: #f8f9fa;
+  --line: rgba(16, 20, 24, 0.07);
+  --line-2: rgba(16, 20, 24, 0.12);
+  --brand: #0f6b57;
+  --brand-2: #17a184;
+  --brand-soft: rgba(15, 107, 87, 0.08);
+  --gold: #a9772f;
+  --gold-soft: rgba(169, 119, 47, 0.1);
+  --danger: #c2483d;
+  --danger-soft: rgba(194, 72, 61, 0.08);
+  --hero: #12161b;
+  --hero-2: #1c242c;
+  --shadow: 0 10rpx 30rpx rgba(16, 20, 24, 0.05);
+  --shadow-up: 0 -8rpx 30rpx rgba(16, 20, 24, 0.06);
+  --radius-xl: 32rpx;
+  --radius-lg: 24rpx;
+  --radius-md: 16rpx;
+  --radius-sm: 10rpx;
+
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei',
+    sans-serif;
+  font-size: 28rpx;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  page {
+    --bg: #0d1014;
+    --surface: #161a20;
+    --surface-2: #1c212a;
+    --surface-3: #232934;
+    --ink: #eef1f4;
+    --ink-2: #a3acb9;
+    --ink-3: #78818f;
+    --ink-invert: #0d1014;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-2: rgba(255, 255, 255, 0.14);
+    --brand: #2bb998;
+    --brand-2: #3fd0ae;
+    --brand-soft: rgba(43, 185, 152, 0.12);
+    --gold: #d7a45c;
+    --gold-soft: rgba(215, 164, 92, 0.14);
+    --danger: #e0705f;
+    --danger-soft: rgba(224, 112, 95, 0.14);
+    --hero: #141a21;
+    --hero-2: #1f2831;
+    --shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.35);
+    --shadow-up: 0 -8rpx 30rpx rgba(0, 0, 0, 0.4);
+  }
+}

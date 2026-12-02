@@ -1,0 +1,54 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "链控溯源"
+      }
+    },
+    {
+      "path": "pages/trace/detail",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "溯源详情"
+      }
+    },
+    {
+      "path": "pages/trace/node",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "环节详情"
+      }
+    },
+    {
+      "path": "pages/trace/cert",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "凭证详情"
+      }
+    },
+    {
+      "path": "pages/records/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "溯源记录"
+      }
+    },
+    {
+      "path": "pages/help/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "帮助与关于"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "链控",
+    "backgroundColor": "#f2f3f5",
+    "backgroundColorTop": "#f2f3f5",
+    "backgroundColorBottom": "#f2f3f5"
+  }
+}
