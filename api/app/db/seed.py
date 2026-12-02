@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import logging
 from datetime import date, datetime, timedelta
-from urllib.parse import quote
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import get_settings
 from app.core.time import now_local, today_local
 from app.models.batch import Batch
 from app.models.code import TraceCode
@@ -34,50 +34,23 @@ def _d(value: str) -> date:
     return date.fromisoformat(value)
 
 
-def _img(prompt: str, size: str = "landscape_4_3") -> str:
-    return (
-        "https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image"
-        f"?prompt={quote(prompt)}&image_size={size}"
-    )
+def _img(filename: str) -> str:
+    base = get_settings().public_base_url.rstrip("/")
+    return f"{base}/static/images/{filename}"
 
 
 IMG = {
-    "tea_product": _img(
-        "premium Chinese black tea loose leaves in a matte ceramic canister, minimal product photography, soft natural light, warm neutral gray background, top view",
-        "square",
-    ),
-    "milk_product": _img(
-        "chilled fresh milk in a glass bottle with minimal white label, condensation droplets, soft studio light, clean light gray background",
-        "square",
-    ),
-    "rice_product": _img(
-        "premium white rice in a linen sack with a wooden scoop, minimal food product photography, soft daylight, neutral gray background",
-        "square",
-    ),
-    "tea_garden": _img(
-        "terraced tea plantation on a misty mountain at sunrise, lush green hills, aerial view, cinematic soft light"
-    ),
-    "dairy_farm": _img(
-        "modern dairy farm pasture with cows grazing at golden hour, clean green grassland, wide landscape, natural light"
-    ),
-    "rice_paddy": _img(
-        "golden rice paddy field ready for harvest in northeast China, clear sky, wide landscape, warm afternoon light"
-    ),
-    "factory": _img(
-        "modern clean food factory production line, stainless steel equipment, workers in white uniforms, bright sterile lighting"
-    ),
-    "cold_chain": _img(
-        "refrigerated logistics truck driving on a highway at dawn, clean minimal photography, cool tones"
-    ),
-    "warehouse": _img(
-        "modern logistics warehouse interior with organized pallets and tall shelves, bright clean lighting, wide angle"
-    ),
-    "retail": _img(
-        "upscale retail grocery store shelf display with warm lighting, clean minimal interior, shallow depth of field"
-    ),
-    "doorstep": _img(
-        "cardboard parcel box on a doorstep with soft morning light, minimal composition, neutral background"
-    ),
+    "tea_product": _img("tea-product.jpg"),
+    "milk_product": _img("milk-product.jpg"),
+    "rice_product": _img("rice-product.jpg"),
+    "tea_garden": _img("tea-garden.jpg"),
+    "dairy_farm": _img("dairy-farm.jpg"),
+    "rice_paddy": _img("rice-paddy.jpg"),
+    "factory": _img("factory.jpg"),
+    "cold_chain": _img("cold-chain.jpg"),
+    "warehouse": _img("warehouse.jpg"),
+    "retail": _img("retail.jpg"),
+    "doorstep": _img("doorstep.jpg"),
 }
 
 ENTITY_DEFS = [

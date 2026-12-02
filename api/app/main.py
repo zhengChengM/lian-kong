@@ -1,9 +1,11 @@
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app import models  # noqa: F401  确保模型注册到 Base.metadata
@@ -45,6 +47,12 @@ app = FastAPI(
     redoc_url="/redoc",
     openapi_url="/openapi.json",
     lifespan=lifespan,
+)
+
+app.mount(
+    "/static",
+    StaticFiles(directory=str(Path(__file__).resolve().parents[1] / "static")),
+    name="static",
 )
 
 allow_all = "*" in settings.cors_origin_list

@@ -15,49 +15,19 @@ import type {
   TraceProduct,
 } from '@/types'
 
-/** 统一图片生成入口，保持与移动端一致的视觉风格 */
-const img = (prompt: string, size: 'square' | 'landscape_4_3' = 'landscape_4_3') =>
-  `https://trae-api-cn.mchost.guru/api/ide/v1/tool_text_to_image?prompt=${encodeURIComponent(
-    prompt
-  )}&image_size=${size}`
-
+/** 本地图片资源，避免依赖外部图片服务 */
 const IMG = {
-  teaProduct: img(
-    'premium Chinese black tea loose leaves in a matte ceramic canister, minimal product photography, soft natural light, warm neutral gray background, top view',
-    'square'
-  ),
-  milkProduct: img(
-    'chilled fresh milk in a glass bottle with minimal white label, condensation droplets, soft studio light, clean light gray background',
-    'square'
-  ),
-  riceProduct: img(
-    'premium white rice in a linen sack with a wooden scoop, minimal food product photography, soft daylight, neutral gray background',
-    'square'
-  ),
-  teaGarden: img(
-    'terraced tea plantation on a misty mountain at sunrise, lush green hills, aerial view, cinematic soft light'
-  ),
-  dairyFarm: img(
-    'modern dairy farm pasture with cows grazing at golden hour, clean green grassland, wide landscape, natural light'
-  ),
-  ricePaddy: img(
-    'golden rice paddy field ready for harvest in northeast China, clear sky, wide landscape, warm afternoon light'
-  ),
-  factory: img(
-    'modern clean food factory production line, stainless steel equipment, workers in white uniforms, bright sterile lighting'
-  ),
-  coldChain: img(
-    'refrigerated logistics truck driving on a highway at dawn, clean minimal photography, cool tones'
-  ),
-  warehouse: img(
-    'modern logistics warehouse interior with organized pallets and tall shelves, bright clean lighting, wide angle'
-  ),
-  retail: img(
-    'upscale retail grocery store shelf display with warm lighting, clean minimal interior, shallow depth of field'
-  ),
-  doorstep: img(
-    'cardboard parcel box on a doorstep with soft morning light, minimal composition, neutral background'
-  ),
+  teaProduct: '/images/tea-product.jpg',
+  milkProduct: '/images/milk-product.jpg',
+  riceProduct: '/images/rice-product.jpg',
+  teaGarden: '/images/tea-garden.jpg',
+  dairyFarm: '/images/dairy-farm.jpg',
+  ricePaddy: '/images/rice-paddy.jpg',
+  factory: '/images/factory.jpg',
+  coldChain: '/images/cold-chain.jpg',
+  warehouse: '/images/warehouse.jpg',
+  retail: '/images/retail.jpg',
+  doorstep: '/images/doorstep.jpg',
 }
 
 /* ============================ 产品一：茶叶 ============================ */

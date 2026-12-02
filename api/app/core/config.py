@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     app_name: str = "链控 · 全链路溯源 API"
     app_env: str = "dev"
     api_prefix: str = "/api/v1"
+    # 对外访问地址，用于拼接静态图片等资源 URL
+    public_base_url: str = "http://127.0.0.1:8000"
     debug: bool = True
     log_level: str = "INFO"
 
